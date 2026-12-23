@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="BrightSmile Dental — fictional demo dental clinic in Austin, TX. Cleanings, checkups, teeth whitening, and emergency tooth pain care. New patient cleaning special $99. Click the Talk to Maya widget in the bottom corner to book by voice, or dial +1 (719) 341-0177. Spanish-speaking staff available." />
+<link rel="icon" href="data:," />
+<title>BrightSmile Dental — Austin, TX | Cleanings, Checkups, Whitening &amp; Emergency Care</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "BrightSmile Dental",
+  "description": "Fictional demo dental clinic with Maya, an AI receptionist demo, answering at +1 (719) 341-0177. Services include dental cleanings, checkups, teeth whitening, and emergency tooth pain care. New patient cleaning special $99. Spanish-speaking staff available.",
+  "telephone": "+1-719-341-0177",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "120 Main Street",
+    "addressLocality": "Austin",
+    "addressRegion": "TX",
+    "postalCode": "78701",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+  ],
+  "availableLanguage": ["English", "Spanish"],
+  "makesOffer": [
+    { "@type": "Offer", "name": "New patient cleaning special", "price": "99", "priceCurrency": "USD" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f4f8f9; --surface:#ffffff; --ink:#102a33; --muted:#4d6570;
+    --teal:#0b7a86; --teal-dark:#075a63; --teal-soft:#e2f2f3;
+    --accent:#f2b544; --line:#d7e5e8; --radius:18px;
+    --shadow:0 10px 30px rgba(7,60,70,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1a1f; --surface:#12262d; --ink:#e8f3f5; --muted:#a7bfc6;
+      --teal:#2fb3c0; --teal-dark:#7fd3db; --teal-soft:#17333b;
+      --accent:#f2b544; --line:#23414a; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--teal-dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  button,[role="button"],summary{min-height:2.25rem}
+
+  /* Header */
+  header.top{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .top-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;background:var(--teal);
+    display:grid;place-items:center;flex:none;
+  }
+  .brand strong{font-size:1.15rem;letter-spacing:-.01em;display:block;line-height:1.15}
+  .brand span{font-size:.8rem;color:var(--muted);display:block}
+  nav.main{display:flex;gap:4px;align-items:center}
+  nav.main a{
+    text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;
+    padding:9px 12px;border-radius:999px;
+  }
+  nav.main a:hover{background:var(--teal-soft)}
+  .call-btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    background:var(--teal);color:#fff;font-weight:700;
+    padding:11px 18px;border-radius:999px;white-space:nowrap;
+  }
+  .call-btn:hover{background:var(--teal-dark)}
+  nav.main a.call-btn{color:#fff}
+  @media (max-width:760px){
+    nav.main a:not(.call-btn){display:none}
+    .top-inner{gap:10px}
+    .brand{gap:8px;min-width:0}
+    .brand-mark{width:36px;height:36px;border-radius:10px}
+    .brand strong{font-size:.9rem;white-space:nowrap}
+    .brand span{font-size:.7rem}
+    .call-btn{padding:8px 11px;font-size:.78rem;white-space:normal;text-align:center;line-height:1.25}
+  }
+
+  /* Hero */
+  .hero{padding:52px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+  @media (max-width:820px){ .hero-grid{grid-template-columns:1fr} }
+  .demo-tag{
+    display:inline-block;background:var(--teal-soft);color:var(--teal-dark);
+    font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  h1{font-size:clamp(2.1rem,5.2vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lede{font-size:1.14rem;color:var(--muted);margin:0 0 26px;max-width:34em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    background:var(--teal);color:#fff;font-weight:700;font-size:1.05rem;
+    padding:15px 26px;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-primary{text-align:center;justify-content:center;max-width:100%}
+  .btn-ghost{
+    display:inline-flex;align-items:center;text-decoration:none;font-weight:700;
+    color:var(--teal-dark);border:2px solid var(--line);background:var(--surface);
+    padding:13px 24px;border-radius:999px;
+  }
+  .hero-note{margin-top:16px;color:var(--muted);font-size:.95rem}
+  .talk-cta{
+    background:var(--teal);color:#fff;border-radius:var(--radius);
+    padding:18px 22px;box-shadow:var(--shadow);max-width:30em;flex:1 1 20em;
+  }
+  .talk-cta strong{display:flex;align-items:center;gap:9px;font-size:1.12rem;line-height:1.3}
+  .talk-cta span{display:block;margin-top:6px;color:#e6f6f7;font-size:.98rem;line-height:1.5}
+  .phone-plain{font-weight:700;color:var(--ink);white-space:nowrap}
+
+  .offer-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);text-align:left;
+  }
+  .offer-card .price{font-size:3.4rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--teal)}
+  .offer-card h2{font-size:1.25rem;margin:8px 0 8px}
+  .offer-card p{color:var(--muted);margin:0 0 14px}
+  .offer-card ul{margin:0;padding-left:1.15em;color:var(--muted)}
+  .offer-card li{margin:4px 0}
+
+  /* Sections */
+  section{padding:44px 0}
+  section h2.section-title{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.015em;margin:0 0 10px}
+  .section-sub{color:var(--muted);max-width:42em;margin:0 0 28px;font-size:1.05rem}
+
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:680px){ .services{grid-template-columns:1fr} }
+  .service{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);
+  }
+  .service .icon{
+    width:50px;height:50px;border-radius:14px;background:var(--teal-soft);
+    display:grid;place-items:center;margin-bottom:14px;
+  }
+  .service h3{margin:0 0 8px;font-size:1.22rem}
+  .service p{margin:0;color:var(--muted)}
+  .service .tag{
+    display:inline-block;margin-top:14px;font-size:.85rem;font-weight:700;
+    color:var(--teal-dark);background:var(--teal-soft);padding:4px 11px;border-radius:999px;
+  }
+
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){ .info-grid{grid-template-columns:1fr} }
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);
+  }
+  .panel h3{margin:0 0 16px;font-size:1.3rem}
+  table.hours{width:100%;border-collapse:collapse}
+  table.hours th,table.hours td{padding:9px 4px;text-align:left;border-bottom:1px solid var(--line)}
+  table.hours tr:last-child th,table.hours tr:last-child td{border-bottom:none}
+  table.hours th{font-weight:600}
+  table.hours td{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  table.hours td.closed{color:#c0392b;font-weight:700}
+  @media (prefers-color-scheme: dark){ table.hours td.closed{color:#ff9a8a} }
+  address{font-style:normal;color:var(--muted);margin:0 0 14px}
+  address strong{color:var(--ink)}
+  .contact-line{margin:8px 0;color:var(--muted)}
+  .contact-line a{font-weight:700;text-decoration:none}
+  .contact-line a:hover{text-decoration:underline}
+
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+    background:var(--accent);color:#3a2a05;font-weight:800;font-size:1.1rem;margin-bottom:14px;
+  }
+  .step h3{margin:0 0 8px;font-size:1.15rem}
+  .step p{margin:0;color:var(--muted)}
+  .after-hours{
+    margin-top:18px;background:var(--teal-soft);border-radius:var(--radius);
+    padding:22px 26px;color:var(--ink);
+  }
+  .after-hours p{margin:0}
+  .after-hours strong{color:var(--teal-dark)}
+
+  .faq details{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:4px 22px;margin-bottom:12px;box-shadow:var(--shadow);
+  }
+  .faq summary{
+    cursor:pointer;font-weight:700;font-size:1.05rem;padding:14px 0;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--teal);flex:none;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 18px;color:var(--muted)}
+
+  footer{
+    border-top:1px solid var(--line);padding:34px 0 110px;color:var(--muted);font-size:.95rem;
+  }
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+  footer strong{color:var(--ink)}
+
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top" aria-label="BrightSmile Dental home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3.2c-1.5-1-3.1-1.5-4.7-1.3C4.7 2.3 3 4.3 3.3 7c.2 1.9 1 3.3 1.4 5 .4 1.8.6 3.8.9 5.7.2 1.3.5 3.4 1.9 3.5 1.6.1 1.7-2.2 2.1-3.6.3-1.2.8-2.6 2.4-2.6s2.1 1.4 2.4 2.6c.4 1.4.5 3.7 2.1 3.6 1.4-.1 1.7-2.2 1.9-3.5.3-1.9.5-3.9.9-5.7.4-1.7 1.2-3.1 1.4-5 .3-2.7-1.4-4.7-4-5.1-1.6-.2-3.2.3-4.7 1.3Z" fill="#fff"/></svg>
+      </span>
+      <span><strong>BrightSmile Dental</strong><span>Austin, Texas</span></span>
+    </a>
+    <nav class="main" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#hours">Hours &amp; Location</a>
+      <a href="#booking">Book a Visit</a>
+      <a href="#faq">FAQ</a>
+      <a class="call-btn" href="#booking">Talk to Maya &#8595; bottom corner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="demo-tag">Fictional demo clinic</span>
+        <h1>Gentle dental care for a <em>brighter smile</em> in Austin.</h1>
+        <p class="lede">BrightSmile Dental is a fictional demo dental clinic offering cleanings, checkups, teeth whitening, and same-day help for emergency tooth pain. New patients are welcome, and Spanish-speaking staff are available.</p>
+        <div class="hero-actions">
+          <div class="talk-cta" role="note" aria-label="How to talk to Maya">
+            <strong>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Talk to Maya &mdash; bottom corner &#8595;
+            </strong>
+            <span>Click the <strong style="display:inline;font-size:inherit">&ldquo;Talk to Maya&rdquo;</strong> widget in the bottom corner of this page, press <em>Start Voice Chat</em>, and allow microphone access when your browser asks. No phone app needed.</span>
+          </div>
+          <a class="btn-ghost" href="#services">See our services</a>
+        </div>
+        <p class="hero-note">Open Monday–Friday 8am–6pm and Saturday 9am–2pm. Closed Sunday.<br>Prefer your phone? Dial Maya manually: <span class="phone-plain">+1 (719) 341-0177</span></p>
+      </div>
+      <aside class="offer-card" aria-label="New patient special offer">
+        <div class="price">$99</div>
+        <h2>New Patient Cleaning Special</h2>
+        <p>First visit? Get a professional dental cleaning for just $99.</p>
+        <ul>
+          <li>Professional cleaning and polish</li>
+          <li>Full checkup with the dentist</li>
+          <li>Personalized care plan</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2 class="section-title">Our services</h2>
+      <p class="section-sub">BrightSmile Dental provides preventive, cosmetic, and urgent dental care for adults and families in Austin, TX.</p>
+      <div class="services">
+        <article class="service">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3.2c-1.5-1-3.1-1.5-4.7-1.3C4.7 2.3 3 4.3 3.3 7c.2 1.9 1 3.3 1.4 5 .4 1.8.6 3.8.9 5.7.2 1.3.5 3.4 1.9 3.5 1.6.1 1.7-2.2 2.1-3.6.3-1.2.8-2.6 2.4-2.6s2.1 1.4 2.4 2.6c.4 1.4.5 3.7 2.1 3.6 1.4-.1 1.7-2.2 1.9-3.5.3-1.9.5-3.9.9-5.7.4-1.7 1.2-3.1 1.4-5 .3-2.7-1.4-4.7-4-5.1-1.6-.2-3.2.3-4.7 1.3Z" fill="#0b7a86"/></svg></div>
+          <h3>Dental Cleanings</h3>
+          <p>Professional cleanings to remove plaque and tartar, polish your teeth, and keep your gums healthy. Recommended every six months.</p>
+          <span class="tag">New patients: $99 special</span>
+        </article>
+        <article class="service">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#0b7a86" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="#0b7a86" stroke-width="2.2" stroke-linecap="round"/><path d="M8 10.5h5M10.5 8v5" stroke="#0b7a86" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>Checkups &amp; Exams</h3>
+          <p>Complete dental checkups and exams to catch cavities, gum disease, and other issues early — before they become bigger problems.</p>
+          <span class="tag">New patients welcome</span>
+        </article>
+        <article class="service">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" fill="#0b7a86"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15Z" fill="#f2b544"/></svg></div>
+          <h3>Teeth Whitening</h3>
+          <p>Professional teeth whitening to brighten your smile safely and evenly, with results that last longer than over-the-counter kits.</p>
+          <span class="tag">Ask about whitening at your visit</span>
+        </article>
+        <article class="service">
+          <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z" fill="#0b7a86"/></svg></div>
+          <h3>Emergency Tooth Pain</h3>
+          <p>Toothache, a cracked tooth, or sudden dental pain? Call us right away and we will do our best to see you the same day during opening hours.</p>
+          <span class="tag">Use the Talk to Maya widget below, or dial +1 (719) 341-0177</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <h2 class="section-title">Hours &amp; location</h2>
+      <p class="section-sub">Visit us in downtown Austin. Walk-ins are welcome for emergencies, but appointments are recommended.</p>
+      <div class="info-grid">
+        <div class="panel">
+          <h3>Opening hours</h3>
+          <table class="hours">
+            <tr><th scope="row">Monday</th><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><th scope="row">Tuesday</th><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><th scope="row">Wednesday</th><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><th scope="row">Thursday</th><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><th scope="row">Friday</th><td>8:00 AM – 6:00 PM</td></tr>
+            <tr><th scope="row">Saturday</th><td>9:00 AM – 2:00 PM</td></tr>
+            <tr><th scope="row">Sunday</th><td class="closed">Closed</td></tr>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Find us</h3>
+          <address>
+            <strong>BrightSmile Dental</strong><br>
+            120 Main Street<br>
+            Austin, TX 78701<br>
+            <em>(Demo address — fictional clinic)</em>
+          </address>
+          <p class="contact-line">Phone: <span class="phone-plain">+1 (719) 341-0177</span> <em>(Maya, AI receptionist demo — dial manually, or use the Talk to Maya widget in the bottom corner)</em></p>
+          <p class="contact-line">Languages: English and Spanish — Spanish-speaking staff available. <em>Se habla español.</em></p>
+          <p class="contact-line">New patients: ask for the <strong>$99 new patient cleaning special</strong> when you call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="wrap">
+      <h2 class="section-title">Book an appointment</h2>
+      <p class="section-sub">Book by voice right here: click the <strong>&ldquo;Talk to Maya&rdquo;</strong> widget in the bottom corner of this page, press <em>Start Voice Chat</em>, and allow microphone access when your browser asks. Maya, our AI receptionist demo, will take your booking request. Prefer your phone? Dial <span class="phone-plain">+1 (719) 341-0177</span> manually.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Talk to Maya to book</h3>
+          <p>Click the <strong>&ldquo;Talk to Maya&rdquo;</strong> widget in the bottom corner, press <em>Start Voice Chat</em>, and allow microphone access. Or dial <span class="phone-plain">+1 (719) 341-0177</span> on your phone, Monday–Friday 8am–6pm or Saturday 9am–2pm.</p>
+        </div>
+        <div class="step">
+          <h3>Tell us three things</h3>
+          <p>We will ask for your <strong>name</strong>, your <strong>phone number</strong>, and the <strong>reason for your visit</strong> — for example, a cleaning, a checkup, whitening, or tooth pain.</p>
+        </div>
+        <div class="step">
+          <h3>We confirm your time</h3>
+          <p>Maya will read your details back to confirm them and give you a booking reference on the call.</p>
+        </div>
+      </div>
+      <div class="after-hours">
+        <p><strong>Calling after hours?</strong> If you call outside opening hours, please leave a message with your name, phone number, and reason for calling. We will call you back by <strong>9:00 AM on the next business day</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <p class="section-sub">Common questions about BrightSmile Dental. For anything else, use the Talk to Maya widget in the bottom corner, or dial +1 (719) 341-0177.</p>
+
+      <details open>
+        <summary>How do I book an appointment?</summary>
+        <p>Click the “Talk to Maya” widget in the bottom corner of this page, press Start Voice Chat, and allow microphone access — or dial Maya, our AI receptionist demo, at +1 (719) 341-0177 during opening hours, Monday to Friday, 8am to 6pm, or Saturday, 9am to 2pm. We will ask for your name, phone number, and the reason for your visit, then read them back and give you a booking reference.</p>
+      </details>
+      <details>
+        <summary>What are your opening hours?</summary>
+        <p>BrightSmile Dental is open Monday–Friday from 8:00 AM to 6:00 PM, and Saturday from 9:00 AM to 2:00 PM. We are closed on Sundays.</p>
+      </details>
+      <details>
+        <summary>Where are you located?</summary>
+        <p>We are at 120 Main Street, Austin, TX 78701. This is a demo address for a fictional clinic.</p>
+      </details>
+      <details>
+        <summary>What services do you offer?</summary>
+        <p>We offer dental cleanings, checkups and exams, professional teeth whitening, and emergency care for tooth pain.</p>
+      </details>
+      <details>
+        <summary>Do you have a new patient special?</summary>
+        <p>Yes. New patients can get a professional cleaning for $99 with our new patient cleaning special. Mention the special when you call to book.</p>
+      </details>
+      <details>
+        <summary>I have severe tooth pain. Can you see me today?</summary>
+        <p>Use the Talk to Maya widget in the bottom corner, or dial +1 (719) 341-0177 as early as possible during opening hours and tell us you have emergency tooth pain. We keep time aside for urgent cases and will do our best to see you the same day.</p>
+      </details>
+      <details>
+        <summary>What happens if I call after hours?</summary>
+        <p>Leave a message with your name, phone number, and the reason for your call. We will call you back by 9:00 AM on the next business day.</p>
+      </details>
+      <details>
+        <summary>Do you have Spanish-speaking staff?</summary>
+        <p>Yes, Spanish-speaking staff are available. Se habla español. Let us know when you call and we will be happy to help you in Spanish.</p>
+      </details>
+      <details>
+        <summary>Is BrightSmile Dental a real clinic?</summary>
+        <p>No. BrightSmile Dental is a fictional demo clinic created for demonstration purposes. The address, 120 Main Street, Austin, TX 78701, is a demo address. The phone number, +1 (719) 341-0177, reaches Maya, the live AI receptionist demo for this fictional clinic.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong>BrightSmile Dental</strong> — fictional demo clinic<br>
+      120 Main Street, Austin, TX 78701 (demo address)
+    </div>
+    <div>
+      Talk to Maya: use the widget in the bottom corner, or dial <span class="phone-plain">+1 (719) 341-0177</span><br>
+      Mon–Fri 8am–6pm · Sat 9am–2pm · Closed Sunday
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async></script>
+<vapi-widget public-key="9ec4b9fa-38ab-4a23-9c10-a62401fcda6c" assistant-id="31ab3e39-5882-4100-a224-862c81307390" mode="voice" theme="dark" main-label="Talk to Maya" start-button-text="Start Voice Chat" end-button-text="End Call"></vapi-widget>
+<script>
+(function () {
+  var MIC_GUIDANCE = "Microphone check: in Chrome, click the lock / site-settings icon in the address bar, set Microphone to Allow, reload this page, then press Start Voice Chat again. If this page is open inside an app or embedded frame that blocks the microphone, open it directly in Chrome instead.";
+
+  var banner = document.createElement("div");
+  banner.id = "maya-error-banner";
+  banner.setAttribute("role", "alert");
+  banner.hidden = true;
+  banner.style.cssText = "position:sticky;top:0;z-index:100;background:#b00020;color:#fff;padding:14px 20px;font-size:.95rem;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.25)";
+
+  var titleEl = document.createElement("strong");
+  titleEl.style.cssText = "display:block;font-size:1.02rem;margin-bottom:4px";
+  var detailEl = document.createElement("div");
+  detailEl.style.cssText = "white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem";
+  var guidanceEl = document.createElement("div");
+  guidanceEl.style.cssText = "margin-top:8px";
+  var dismissBtn = document.createElement("button");
+  dismissBtn.type = "button";
+  dismissBtn.textContent = "Dismiss";
+  dismissBtn.style.cssText = "margin-top:10px;background:#fff;color:#b00020;border:0;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;min-height:2.25rem";
+  dismissBtn.addEventListener("click", function () { banner.hidden = true; });
+
+  banner.appendChild(titleEl);
+  banner.appendChild(detailEl);
+  banner.appendChild(guidanceEl);
+  banner.appendChild(dismissBtn);
+  document.body.insertBefore(banner, document.body.firstChild);
+
+  function showBanner(title, detail, guidance) {
+    titleEl.textContent = title;
+    detailEl.textContent = detail || "";
+    detailEl.style.display = detail ? "block" : "none";
+    guidanceEl.textContent = guidance || "";
+    guidanceEl.style.display = guidance ? "block" : "none";
+    banner.hidden = false;
+  }
+
+  function stringifyValue(value) {
+    if (value instanceof Error) {
+      return value.name + ": " + value.message + (value.stack ? "\n" + value.stack : "");
+    }
+    if (typeof value === "string") return value;
+    try {
+      var seen = [];
+      var json = JSON.stringify(value, function (key, val) {
+        if (val instanceof Error) return { name: val.name, message: val.message, stack: val.stack };
+        if (val && typeof val === "object") {
+          if (seen.indexOf(val) !== -1) return "[circular]";
+          seen.push(val);
+        }
+        return val;
+      }, 2);
+      return json === undefined ? String(value) : json;
+    } catch (err) {
+      return String(value);
+    }
+  }
+
+  function exactDetail(event) {
+    var parts = [];
+    if (event && event.detail !== undefined) parts.push(stringifyValue(event.detail));
+    if (event && event.message) parts.push(String(event.message));
+    if (event && event.error !== undefined) parts.push(stringifyValue(event.error));
+    if (!parts.length) parts.push(stringifyValue({ type: event ? event.type : "unknown" }));
+    return parts.join("\n");
+  }
+
+  var widget = document.querySelector("vapi-widget");
+  var sawCallStart = false;
+  var callStartedAt = 0;
+
+  if (widget) {
+    widget.addEventListener("call-start", function (event) {
+      sawCallStart = true;
+      callStartedAt = Date.now();
+      console.log("[Maya widget] call-start", event.detail !== undefined ? event.detail : event);
+      banner.hidden = true;
+    });
+
+    widget.addEventListener("error", function (event) {
+      var detail = exactDetail(event);
+      console.error("[Maya widget] error:", detail, event);
+      showBanner("Voice chat error — Maya could not connect", detail, MIC_GUIDANCE);
+    });
+
+    widget.addEventListener("call-end", function (event) {
+      var detail = exactDetail(event);
+      console.log("[Maya widget] call-end", event.detail !== undefined ? event.detail : event);
+      var endedQuickly = sawCallStart && callStartedAt && (Date.now() - callStartedAt < 8000);
+      var looksLikeError = /error|fail|did-not|no-audio|silence|timeout|denied|permission/i.test(detail);
+      if (!sawCallStart || endedQuickly || looksLikeError) {
+        console.error("[Maya widget] call ended before a conversation could happen:", detail, event);
+        showBanner("Voice chat ended before Maya could hear you", detail, MIC_GUIDANCE);
+      }
+      sawCallStart = false;
+      callStartedAt = 0;
+    });
+  } else {
+    console.error("[Maya widget] vapi-widget element not found in page");
+    showBanner("Voice chat unavailable", "The Talk to Maya widget element was not found on this page.", MIC_GUIDANCE);
+  }
+
+  // Pre-check microphone availability before the visitor tries to connect.
+  function micBlocked(detail) {
+    console.error("[Maya widget] microphone unavailable:", detail);
+    showBanner("Microphone unavailable in this browser view", detail, MIC_GUIDANCE);
+  }
+
+  if (!window.isSecureContext) {
+    micBlocked("This page is not in a secure context (window.isSecureContext is false), so the browser will not offer microphone access. Open the page over HTTPS.");
+  } else if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+    micBlocked("navigator.mediaDevices.getUserMedia is unavailable in this browser view, so no microphone prompt can appear. This usually means the page is embedded in a frame/app that blocks the microphone, or the browser does not support it.");
+  } else if (navigator.permissions && typeof navigator.permissions.query === "function") {
+    navigator.permissions.query({ name: "microphone" }).then(function (status) {
+      if (status.state === "denied") {
+        micBlocked("Microphone permission state: denied. The browser is blocking the microphone for this site, so Start Voice Chat cannot prompt you.");
+      }
+      status.onchange = function () {
+        if (status.state === "denied") {
+          micBlocked("Microphone permission state: denied. The browser is blocking the microphone for this site, so Start Voice Chat cannot prompt you.");
+        } else if (status.state === "granted") {
+          banner.hidden = true;
+        }
+      };
+    }).catch(function (err) {
+      console.log("[Maya widget] microphone permission state could not be read:", err);
+    });
+  }
+})();
+</script>
+</body>
+</html>
