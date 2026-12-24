@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="BrightSmile Dental — fictional demo dental clinic in Austin, TX. Cleanings, checkups, teeth whitening, and emergency tooth pain care. New patient cleaning special $99. Click the Talk to Maya widget in the bottom corner to book by voice, or dial +1 (719) 341-0177. Spanish-speaking staff available." />
+<meta name="description" content="BrightSmile Dental — fictional demo dental clinic in Austin, TX. Cleanings, checkups, teeth whitening, and emergency tooth pain care. New patient cleaning special $99. Enter your name and phone number, then click Call Maya to book by voice, or dial +1 (719) 341-0177. Spanish-speaking staff available." />
 <link rel="icon" href="data:," />
 <title>BrightSmile Dental — Austin, TX | Cleanings, Checkups, Whitening &amp; Emergency Care</title>
 <script type="application/ld+json">
@@ -128,6 +128,16 @@
   .talk-cta strong{display:flex;align-items:center;gap:9px;font-size:1.12rem;line-height:1.3}
   .talk-cta span{display:block;margin-top:6px;color:#e6f6f7;font-size:.98rem;line-height:1.5}
   .phone-plain{font-weight:700;color:var(--ink);white-space:nowrap}
+  .quick-form{margin-top:14px;display:grid;gap:10px}
+  .quick-form label{font-weight:700;font-size:.92rem;color:#fff}
+  .quick-form input{width:100%;padding:13px 15px;border:2px solid transparent;border-radius:12px;font:inherit;color:#102a33;background:#fff}
+  .quick-form input:focus{outline:3px solid var(--accent);border-color:#fff}
+  .call-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .call-actions button{border:0;border-radius:999px;padding:13px 22px;font:inherit;font-weight:800;cursor:pointer}
+  #call-maya{background:var(--accent);color:#3a2a05}
+  #end-call{background:#b00020;color:#fff}
+  .call-actions button:disabled{opacity:.55;cursor:not-allowed}
+  #call-status{color:#e6f6f7;font-weight:700;min-height:1.5em}
 
   .offer-card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -235,7 +245,7 @@
       <a href="#hours">Hours &amp; Location</a>
       <a href="#booking">Book a Visit</a>
       <a href="#faq">FAQ</a>
-      <a class="call-btn" href="#booking">Talk to Maya &#8595; bottom corner</a>
+      <a class="call-btn" href="#booking">Call Maya</a>
     </nav>
   </div>
 </header>
@@ -248,12 +258,20 @@
         <h1>Gentle dental care for a <em>brighter smile</em> in Austin.</h1>
         <p class="lede">BrightSmile Dental is a fictional demo dental clinic offering cleanings, checkups, teeth whitening, and same-day help for emergency tooth pain. New patients are welcome, and Spanish-speaking staff are available.</p>
         <div class="hero-actions">
-          <div class="talk-cta" role="note" aria-label="How to talk to Maya">
-            <strong>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              Talk to Maya &mdash; bottom corner &#8595;
-            </strong>
-            <span>Click the <strong style="display:inline;font-size:inherit">&ldquo;Talk to Maya&rdquo;</strong> widget in the bottom corner of this page, press <em>Start Voice Chat</em>, and allow microphone access when your browser asks. No phone app needed.</span>
+          <div class="talk-cta">
+            <strong>Talk to Maya &mdash; enter your details, then call</strong>
+            <span>Your typed name and number go straight to Maya and our CRM &mdash; no spelling your name out loud.</span>
+            <form class="quick-form" id="maya-form">
+              <label for="customer-name">Your full name</label>
+              <input id="customer-name" name="customer_name" type="text" autocomplete="name" required placeholder="Your full name">
+              <label for="customer-phone">Your phone number</label>
+              <input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" required placeholder="+1 555 000 1234">
+              <div class="call-actions">
+                <button id="call-maya" type="submit">Call Maya</button>
+                <button id="end-call" type="button" hidden>End Call</button>
+              </div>
+              <div id="call-status" role="status" aria-live="polite">Ready when you are.</div>
+            </form>
           </div>
           <a class="btn-ghost" href="#services">See our services</a>
         </div>
@@ -299,7 +317,7 @@
           <div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z" fill="#0b7a86"/></svg></div>
           <h3>Emergency Tooth Pain</h3>
           <p>Toothache, a cracked tooth, or sudden dental pain? Call us right away and we will do our best to see you the same day during opening hours.</p>
-          <span class="tag">Use the Talk to Maya widget below, or dial +1 (719) 341-0177</span>
+          <span class="tag">Enter your details above and call Maya, or dial +1 (719) 341-0177</span>
         </article>
       </div>
     </div>
@@ -330,7 +348,7 @@
             Austin, TX 78701<br>
             <em>(Demo address — fictional clinic)</em>
           </address>
-          <p class="contact-line">Phone: <span class="phone-plain">+1 (719) 341-0177</span> <em>(Maya, AI receptionist demo — dial manually, or use the Talk to Maya widget in the bottom corner)</em></p>
+          <p class="contact-line">Phone: <span class="phone-plain">+1 (719) 341-0177</span> <em>(Maya, AI receptionist demo — dial manually, or enter your name and number above and click Call Maya)</em></p>
           <p class="contact-line">Languages: English and Spanish — Spanish-speaking staff available. <em>Se habla español.</em></p>
           <p class="contact-line">New patients: ask for the <strong>$99 new patient cleaning special</strong> when you call.</p>
         </div>
@@ -341,11 +359,11 @@
   <section id="booking">
     <div class="wrap">
       <h2 class="section-title">Book an appointment</h2>
-      <p class="section-sub">Book by voice right here: click the <strong>&ldquo;Talk to Maya&rdquo;</strong> widget in the bottom corner of this page, press <em>Start Voice Chat</em>, and allow microphone access when your browser asks. Maya, our AI receptionist demo, will take your booking request. Prefer your phone? Dial <span class="phone-plain">+1 (719) 341-0177</span> manually.</p>
+      <p class="section-sub">Book by voice right here: enter your name and phone number in the quick form at the top, click <em>Call Maya</em>, and allow microphone access when your browser asks. Maya, our AI receptionist demo, will take your booking request. Prefer your phone? Dial <span class="phone-plain">+1 (719) 341-0177</span> manually.</p>
       <div class="steps">
         <div class="step">
           <h3>Talk to Maya to book</h3>
-          <p>Click the <strong>&ldquo;Talk to Maya&rdquo;</strong> widget in the bottom corner, press <em>Start Voice Chat</em>, and allow microphone access. Or dial <span class="phone-plain">+1 (719) 341-0177</span> on your phone, Monday–Friday 8am–6pm or Saturday 9am–2pm.</p>
+          <p>Enter your name and phone number in the quick form at the top, click <em>Call Maya</em>, and allow microphone access. Or dial <span class="phone-plain">+1 (719) 341-0177</span> on your phone, Monday–Friday 8am–6pm or Saturday 9am–2pm.</p>
         </div>
         <div class="step">
           <h3>Tell us three things</h3>
@@ -365,11 +383,11 @@
   <section id="faq" class="faq">
     <div class="wrap">
       <h2 class="section-title">Frequently asked questions</h2>
-      <p class="section-sub">Common questions about BrightSmile Dental. For anything else, use the Talk to Maya widget in the bottom corner, or dial +1 (719) 341-0177.</p>
+      <p class="section-sub">Common questions about BrightSmile Dental. For anything else, enter your name and number above and click Call Maya, or dial +1 (719) 341-0177.</p>
 
       <details open>
         <summary>How do I book an appointment?</summary>
-        <p>Click the “Talk to Maya” widget in the bottom corner of this page, press Start Voice Chat, and allow microphone access — or dial Maya, our AI receptionist demo, at +1 (719) 341-0177 during opening hours, Monday to Friday, 8am to 6pm, or Saturday, 9am to 2pm. We will ask for your name, phone number, and the reason for your visit, then read them back and give you a booking reference.</p>
+        <p>Enter your name and phone number in the quick form at the top, click Call Maya, and allow microphone access — or dial Maya, our AI receptionist demo, at +1 (719) 341-0177 during opening hours, Monday to Friday, 8am to 6pm, or Saturday, 9am to 2pm. We will ask for your name, phone number, and the reason for your visit, then read them back and give you a booking reference.</p>
       </details>
       <details>
         <summary>What are your opening hours?</summary>
@@ -389,7 +407,7 @@
       </details>
       <details>
         <summary>I have severe tooth pain. Can you see me today?</summary>
-        <p>Use the Talk to Maya widget in the bottom corner, or dial +1 (719) 341-0177 as early as possible during opening hours and tell us you have emergency tooth pain. We keep time aside for urgent cases and will do our best to see you the same day.</p>
+        <p>Enter your details at the top and click Call Maya, or dial +1 (719) 341-0177 as early as possible during opening hours and tell us you have emergency tooth pain. We keep time aside for urgent cases and will do our best to see you the same day.</p>
       </details>
       <details>
         <summary>What happens if I call after hours?</summary>
@@ -414,17 +432,15 @@
       120 Main Street, Austin, TX 78701 (demo address)
     </div>
     <div>
-      Talk to Maya: use the widget in the bottom corner, or dial <span class="phone-plain">+1 (719) 341-0177</span><br>
+      Talk to Maya: enter your details at the top and click Call Maya, or dial <span class="phone-plain">+1 (719) 341-0177</span><br>
       Mon–Fri 8am–6pm · Sat 9am–2pm · Closed Sunday
     </div>
   </div>
 </footer>
 
-<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async></script>
-<vapi-widget public-key="9ec4b9fa-38ab-4a23-9c10-a62401fcda6c" assistant-id="31ab3e39-5882-4100-a224-862c81307390" mode="voice" theme="dark" main-label="Talk to Maya" start-button-text="Start Voice Chat" end-button-text="End Call"></vapi-widget>
 <script>
 (function () {
-  var MIC_GUIDANCE = "Microphone check: in Chrome, click the lock / site-settings icon in the address bar, set Microphone to Allow, reload this page, then press Start Voice Chat again. If this page is open inside an app or embedded frame that blocks the microphone, open it directly in Chrome instead.";
+  var MIC_GUIDANCE = "Microphone check: in Chrome, click the lock / site-settings icon in the address bar, set Microphone to Allow, reload this page, then click Call Maya again. If this page is open inside an app or embedded frame that blocks the microphone, open it directly in Chrome instead.";
 
   var banner = document.createElement("div");
   banner.id = "maya-error-banner";
@@ -489,44 +505,10 @@
     return parts.join("\n");
   }
 
-  var widget = document.querySelector("vapi-widget");
-  var sawCallStart = false;
-  var callStartedAt = 0;
-
-  if (widget) {
-    widget.addEventListener("call-start", function (event) {
-      sawCallStart = true;
-      callStartedAt = Date.now();
-      console.log("[Maya widget] call-start", event.detail !== undefined ? event.detail : event);
-      banner.hidden = true;
-    });
-
-    widget.addEventListener("error", function (event) {
-      var detail = exactDetail(event);
-      console.error("[Maya widget] error:", detail, event);
-      showBanner("Voice chat error — Maya could not connect", detail, MIC_GUIDANCE);
-    });
-
-    widget.addEventListener("call-end", function (event) {
-      var detail = exactDetail(event);
-      console.log("[Maya widget] call-end", event.detail !== undefined ? event.detail : event);
-      var endedQuickly = sawCallStart && callStartedAt && (Date.now() - callStartedAt < 8000);
-      var looksLikeError = /error|fail|did-not|no-audio|silence|timeout|denied|permission/i.test(detail);
-      if (!sawCallStart || endedQuickly || looksLikeError) {
-        console.error("[Maya widget] call ended before a conversation could happen:", detail, event);
-        showBanner("Voice chat ended before Maya could hear you", detail, MIC_GUIDANCE);
-      }
-      sawCallStart = false;
-      callStartedAt = 0;
-    });
-  } else {
-    console.error("[Maya widget] vapi-widget element not found in page");
-    showBanner("Voice chat unavailable", "The Talk to Maya widget element was not found on this page.", MIC_GUIDANCE);
-  }
-
+  window.__mayaBanner = { show: showBanner, hide: function(){ banner.hidden = true; }, guidance: MIC_GUIDANCE, detail: stringifyValue };
   // Pre-check microphone availability before the visitor tries to connect.
   function micBlocked(detail) {
-    console.error("[Maya widget] microphone unavailable:", detail);
+    console.error("[Maya] microphone unavailable:", detail);
     showBanner("Microphone unavailable in this browser view", detail, MIC_GUIDANCE);
   }
 
@@ -537,20 +519,59 @@
   } else if (navigator.permissions && typeof navigator.permissions.query === "function") {
     navigator.permissions.query({ name: "microphone" }).then(function (status) {
       if (status.state === "denied") {
-        micBlocked("Microphone permission state: denied. The browser is blocking the microphone for this site, so Start Voice Chat cannot prompt you.");
+        micBlocked("Microphone permission state: denied. The browser is blocking the microphone for this site, so Call Maya cannot prompt you.");
       }
       status.onchange = function () {
         if (status.state === "denied") {
-          micBlocked("Microphone permission state: denied. The browser is blocking the microphone for this site, so Start Voice Chat cannot prompt you.");
+          micBlocked("Microphone permission state: denied. The browser is blocking the microphone for this site, so Call Maya cannot prompt you.");
         } else if (status.state === "granted") {
           banner.hidden = true;
         }
       };
     }).catch(function (err) {
-      console.log("[Maya widget] microphone permission state could not be read:", err);
+      console.log("[Maya] microphone permission state could not be read:", err);
     });
   }
 })();
+</script>
+<script type="module">
+import Vapi from "https://cdn.jsdelivr.net/npm/@vapi-ai/web@latest/+esm";
+const PUBLIC_KEY = "9ec4b9fa-38ab-4a23-9c10-a62401fcda6c";
+const ASSISTANT_ID = "31ab3e39-5882-4100-a224-862c81307390";
+const vapi = new Vapi(PUBLIC_KEY);
+const form = document.getElementById("maya-form");
+const callBtn = document.getElementById("call-maya");
+const endBtn = document.getElementById("end-call");
+const statusEl = document.getElementById("call-status");
+let inCall = false, startedAt = 0;
+function setStatus(t){ statusEl.textContent = t; }
+function reset(){ inCall=false; callBtn.disabled=false; callBtn.textContent="Call Maya"; endBtn.hidden=true; }
+vapi.on("call-start", () => { inCall=true; startedAt=Date.now(); setStatus("Connected — Maya is listening. Speak now."); callBtn.disabled=true; callBtn.textContent="On call…"; endBtn.hidden=false; window.__mayaBanner.hide(); });
+vapi.on("speech-start", () => setStatus("Maya is speaking…"));
+vapi.on("speech-end", () => { if(inCall) setStatus("Listening — your turn."); });
+vapi.on("call-end", () => { const quick = startedAt && Date.now()-startedAt < 8000; reset(); setStatus(quick ? "Call ended quickly — check microphone permission and try again." : "Call ended. Your booking, transcript and recording were sent to our CRM."); if(quick) window.__mayaBanner.show("Voice call ended before Maya could hear you","",window.__mayaBanner.guidance); startedAt=0; });
+vapi.on("error", (e) => { console.error("[Maya] error", e); reset(); setStatus("Call failed — see the message at the top of the page."); window.__mayaBanner.show("Voice call error — Maya could not connect", window.__mayaBanner.detail(e), window.__mayaBanner.guidance); });
+endBtn.addEventListener("click", () => { setStatus("Ending call…"); vapi.stop(); });
+form.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  if (inCall) return;
+  const customer_name = document.getElementById("customer-name").value.trim();
+  const customer_phone = document.getElementById("customer-phone").value.trim();
+  if (!customer_name || !customer_phone) { setStatus("Please enter your name and phone number first."); return; }
+  callBtn.disabled = true; callBtn.textContent = "Connecting…";
+  setStatus("Connecting to Maya… allow microphone access if asked.");
+  try {
+    await vapi.start(ASSISTANT_ID, {
+      variableValues: { customer_name, customer_phone },
+      customer: { name: customer_name, number: customer_phone },
+      metadata: { customer_name, customer_phone, source: "brightsmile-web-quick-form" }
+    });
+  } catch (e) {
+    console.error("[Maya] start failed", e); reset();
+    setStatus("Could not connect — see the message at the top of the page.");
+    window.__mayaBanner.show("Voice call error — Maya could not connect", window.__mayaBanner.detail(e), window.__mayaBanner.guidance);
+  }
+});
 </script>
 </body>
 </html>
