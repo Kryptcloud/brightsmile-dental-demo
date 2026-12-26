@@ -547,7 +547,7 @@ let inCall = false, startedAt = 0;
 function setStatus(t){ statusEl.textContent = t; }
 function reset(){ inCall=false; callBtn.disabled=false; callBtn.textContent="Call Maya"; endBtn.hidden=true; }
 endBtn.addEventListener("click", () => { if(vapi){setStatus("Ending call…"); vapi.stop();} });
-async function initVapi(){ if(vapi) return vapi; setStatus("Loading voice library…"); const mod=await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm"); Vapi=mod.default||mod.Vapi||mod; vapi=new Vapi(PUBLIC_KEY); attachEvents(); return vapi; }
+async function initVapi(){ if(vapi) return vapi; setStatus("Loading voice library…"); const mod=await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm"); Vapi=mod.default?.default||mod.default||mod.Vapi||mod; vapi=new Vapi(PUBLIC_KEY); attachEvents(); return vapi; }
 function attachEvents(){
 vapi.on("call-start", () => { inCall=true; startedAt=Date.now(); setStatus("Connected — Maya is listening. Speak now."); callBtn.disabled=true; callBtn.textContent="On call…"; endBtn.hidden=false; });
 vapi.on("speech-start", () => setStatus("Maya is speaking…"));
