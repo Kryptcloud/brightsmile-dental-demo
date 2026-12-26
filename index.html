@@ -535,10 +535,10 @@
 })();
 </script>
 <script type="module">
-let Vapi; try { Vapi=(await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm")).default; } catch(e){ document.getElementById("call-status").textContent="Voice library failed to load: "+e.message; throw e; }
+let Vapi=null;
 const PUBLIC_KEY = "9ec4b9fa-38ab-4a23-9c10-a62401fcda6c";
 const ASSISTANT_ID = "31ab3e39-5882-4100-a224-862c81307390";
-const vapi = new Vapi(PUBLIC_KEY);
+let vapi=null;
 const form = document.getElementById("maya-form");
 const callBtn = document.getElementById("call-maya");
 const endBtn = document.getElementById("end-call");
@@ -546,30 +546,6 @@ const statusEl = document.getElementById("call-status");
 let inCall = false, startedAt = 0;
 function setStatus(t){ statusEl.textContent = t; }
 function reset(){ inCall=false; callBtn.disabled=false; callBtn.textContent="Call Maya"; endBtn.hidden=true; }
-vapi.on("call-start", () => { inCall=true; startedAt=Date.now(); setStatus("Connected — Maya is listening. Speak now."); callBtn.disabled=true; callBtn.textContent="On call…"; endBtn.hidden=false; window.__mayaBanner.hide(); });
-vapi.on("speech-start", () => setStatus("Maya is speaking…"));
-vapi.on("speech-end", () => { if(inCall) setStatus("Listening — your turn."); });
-vapi.on("call-end", () => { const quick = startedAt && Date.now()-startedAt < 8000; reset(); setStatus(quick ? "Call ended quickly — check microphone permission and try again." : "Call ended. Your booking, transcript and recording were sent to our CRM."); if(quick) window.__mayaBanner.show("Voice call ended before Maya could hear you","",window.__mayaBanner.guidance); startedAt=0; });
-vapi.on("error", (e) => { console.error("[Maya] error", e); reset(); setStatus("Call failed — see the message at the top of the page."); window.__mayaBanner.show("Voice call error — Maya could not connect", window.__mayaBanner.detail(e), window.__mayaBanner.guidance); });
-endBtn.addEventListener("click", () => { setStatus("Ending call…"); vapi.stop(); });
-async function startCall(ev) {
-  if(ev) ev.preventDefault();
-  if (inCall) return;
-  const customer_name = document.getElementById("customer-name").value.trim();
-  const customer_phone = document.getElementById("customer-phone").value.trim();
-  if (!customer_name || !customer_phone) { setStatus("Please enter your name and phone number first."); return; }
-  callBtn.disabled = true; callBtn.textContent = "Connecting…";
-  setStatus("Connecting to Maya… allow microphone access if asked.");
-  try {
-    await vapi.start(ASSISTANT_ID, { variableValues: { customer_name, customer_phone } });
-  } catch (e) {
-    console.error("[Maya] start failed", e); reset();
-    setStatus("Could not connect — see the message at the top of the page.");
-    window.__mayaBanner.show("Voice call error — Maya could not connect", window.__mayaBanner.detail(e), window.__mayaBanner.guidance);
-  }
-}
-form.addEventListener("submit", startCall);
-callBtn.addEventListener("click", startCall);
-</script>
-</body>
-</html>
+endBtn.addEventListener("click", () => { if(vapi){setStatus("Ending call…"); vapi.stop();} });
+async function initVapi(){ if(vapi) return vapi; setStatus("Loading voice library…"); const mod=await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm"); Vapi=mod.default||mod.Vapi||mod; vapi=new Vapi(PUBLIC_KEY); attachEvents(); return vapi; }
+function attachEvents(){
