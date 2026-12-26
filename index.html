@@ -267,7 +267,7 @@
               <label for="customer-phone">Your phone number</label>
               <input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" required placeholder="+1 555 000 1234">
               <div class="call-actions">
-                <button id="call-maya" type="submit">Call Maya</button>
+                <button id="call-maya" type="button">Call Maya</button>
                 <button id="end-call" type="button" hidden>End Call</button>
               </div>
               <div id="call-status" role="status" aria-live="polite">Ready when you are.</div>
@@ -552,8 +552,8 @@ vapi.on("speech-end", () => { if(inCall) setStatus("Listening — your turn."); 
 vapi.on("call-end", () => { const quick = startedAt && Date.now()-startedAt < 8000; reset(); setStatus(quick ? "Call ended quickly — check microphone permission and try again." : "Call ended. Your booking, transcript and recording were sent to our CRM."); if(quick) window.__mayaBanner.show("Voice call ended before Maya could hear you","",window.__mayaBanner.guidance); startedAt=0; });
 vapi.on("error", (e) => { console.error("[Maya] error", e); reset(); setStatus("Call failed — see the message at the top of the page."); window.__mayaBanner.show("Voice call error — Maya could not connect", window.__mayaBanner.detail(e), window.__mayaBanner.guidance); });
 endBtn.addEventListener("click", () => { setStatus("Ending call…"); vapi.stop(); });
-form.addEventListener("submit", async (ev) => {
-  ev.preventDefault();
+async function startCall(ev) {
+  if(ev) ev.preventDefault();
   if (inCall) return;
   const customer_name = document.getElementById("customer-name").value.trim();
   const customer_phone = document.getElementById("customer-phone").value.trim();
@@ -571,7 +571,9 @@ form.addEventListener("submit", async (ev) => {
     setStatus("Could not connect — see the message at the top of the page.");
     window.__mayaBanner.show("Voice call error — Maya could not connect", window.__mayaBanner.detail(e), window.__mayaBanner.guidance);
   }
-});
+}
+form.addEventListener("submit", startCall);
+callBtn.addEventListener("click", startCall);
 </script>
 </body>
 </html>
