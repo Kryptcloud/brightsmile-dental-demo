@@ -534,7 +534,8 @@
   }
 })();
 </script>
-<script type="module">
+<script src="vapi-bundle.js"></script>
+<script>
 let Vapi=null;
 const PUBLIC_KEY = "9ec4b9fa-38ab-4a23-9c10-a62401fcda6c";
 const ASSISTANT_ID = "31ab3e39-5882-4100-a224-862c81307390";
@@ -547,7 +548,7 @@ let inCall = false, startedAt = 0;
 function setStatus(t){ statusEl.textContent = t; }
 function reset(){ inCall=false; callBtn.disabled=false; callBtn.textContent="Call Maya"; endBtn.hidden=true; }
 endBtn.addEventListener("click", () => { if(vapi){setStatus("Ending call…"); vapi.stop();} });
-async function initVapi(){ if(vapi) return vapi; setStatus("Loading voice library…"); const mod=await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm"); Vapi=mod.default?.default||mod.default||mod.Vapi||mod; vapi=new Vapi(PUBLIC_KEY); attachEvents(); return vapi; }
+async function initVapi(){ if(vapi) return vapi; setStatus("Loading voice library…"); Vapi=window.Vapi?.default||window.Vapi; if(!Vapi) throw new Error("Voice library did not load"); vapi=new Vapi(PUBLIC_KEY); attachEvents(); return vapi; }
 function attachEvents(){
 vapi.on("call-start", () => { inCall=true; startedAt=Date.now(); setStatus("Connected — Maya is listening. Speak now."); callBtn.disabled=true; callBtn.textContent="On call…"; endBtn.hidden=false; });
 vapi.on("speech-start", () => setStatus("Maya is speaking…"));
