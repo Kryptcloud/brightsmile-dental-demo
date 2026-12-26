@@ -549,3 +549,24 @@ function reset(){ inCall=false; callBtn.disabled=false; callBtn.textContent="Cal
 endBtn.addEventListener("click", () => { if(vapi){setStatus("Ending call…"); vapi.stop();} });
 async function initVapi(){ if(vapi) return vapi; setStatus("Loading voice library…"); const mod=await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm"); Vapi=mod.default||mod.Vapi||mod; vapi=new Vapi(PUBLIC_KEY); attachEvents(); return vapi; }
 function attachEvents(){
+vapi.on("call-start", () => { inCall=true; startedAt=Date.now(); setStatus("Connected — Maya is listening. Speak now."); callBtn.disabled=true; callBtn.textContent="On call…"; endBtn.hidden=false; });
+vapi.on("speech-start", () => setStatus("Maya is speaking…"));
+vapi.on("speech-end", () => { if(inCall) setStatus("Listening — your turn."); });
+vapi.on("call-end", () => { reset(); setStatus("Call ended. Booking, transcript and recording sent to CRM."); startedAt=0; });
+vapi.on("error", (e) => { console.error(e); reset(); setStatus("Call failed: "+(e?.message||JSON.stringify(e))); });
+}
+async function startCall(ev){
+ if(ev) ev.preventDefault(); if(inCall) return;
+ const customer_name=document.getElementById("customer-name").value.trim();
+ const customer_phone=document.getElementById("customer-phone").value.trim();
+ if(!customer_name||!customer_phone){ setStatus("Please enter your name and phone number first."); return; }
+ callBtn.disabled=true; callBtn.textContent="Connecting…"; setStatus("Connecting to Maya… allow microphone access.");
+ try{ await initVapi(); await vapi.start(ASSISTANT_ID,{variableValues:{customer_name,customer_phone}}); }
+ catch(e){ console.error(e); reset(); setStatus("Could not connect: "+(e?.message||JSON.stringify(e))); }
+}
+form.addEventListener("submit",startCall);
+callBtn.addEventListener("click",startCall);
+setStatus("Ready when you are.");
+</script>
+</body>
+</html>
