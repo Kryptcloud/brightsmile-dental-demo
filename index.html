@@ -535,7 +535,7 @@
 })();
 </script>
 <script type="module">
-import Vapi from "https://cdn.jsdelivr.net/npm/@vapi-ai/web@latest/+esm";
+let Vapi; try { Vapi=(await import("https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.3.11/+esm")).default; } catch(e){ document.getElementById("call-status").textContent="Voice library failed to load: "+e.message; throw e; }
 const PUBLIC_KEY = "9ec4b9fa-38ab-4a23-9c10-a62401fcda6c";
 const ASSISTANT_ID = "31ab3e39-5882-4100-a224-862c81307390";
 const vapi = new Vapi(PUBLIC_KEY);
@@ -561,11 +561,7 @@ async function startCall(ev) {
   callBtn.disabled = true; callBtn.textContent = "Connecting…";
   setStatus("Connecting to Maya… allow microphone access if asked.");
   try {
-    await vapi.start(ASSISTANT_ID, {
-      variableValues: { customer_name, customer_phone },
-      customer: { name: customer_name, number: customer_phone },
-      metadata: { customer_name, customer_phone, source: "brightsmile-web-quick-form" }
-    });
+    await vapi.start(ASSISTANT_ID, { variableValues: { customer_name, customer_phone } });
   } catch (e) {
     console.error("[Maya] start failed", e); reset();
     setStatus("Could not connect — see the message at the top of the page.");
